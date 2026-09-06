@@ -6,8 +6,52 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      #llm-deck-host { height: 100%; }
+      llm-deck { display: block; height: 100%; }
+    </style>
   </head>
   <body>
-    <llm-deck-root></llm-deck-root>
+    <!-- Host page integration example: the element is driven with plain JavaScript. -->
+    <div id="llm-deck-host">
+      <llm-deck id="deck" goal="Vorrei creare un ordine di vendita per un cliente"></llm-deck>
+    </div>
+
+    <script>
+      customElements.whenDefined('llm-deck').then(function () {
+        var deck = document.getElementById('deck');
+
+        deck.actions = [
+          {
+            id: 'create-sales-order',
+            title: 'Crea ordine di vendita',
+            description: 'Genera un nuovo ordine di vendita per un cliente esistente.',
+            tool: 'sales.order.create',
+            parameters: [
+              {
+                type: 'select',
+                name: 'cliente',
+                label: 'Cliente',
+                required: true,
+                options: [
+                  { value: 'acme', label: 'ACME S.p.A.' },
+                  { value: 'brixia', label: 'Brixia Srl' }
+                ]
+              },
+              { type: 'date', name: 'consegna', label: 'Data di consegna richiesta' }
+            ]
+          }
+        ];
+
+        deck.addEventListener('goalSubmitted', function (event) {
+          console.log('goalSubmitted', event.detail);
+        });
+
+        deck.addEventListener('actionLaunched', function (event) {
+          console.log('actionLaunched', event.detail.action.id, event.detail.values);
+        });
+      });
+    </script>
   </body>
 </html>

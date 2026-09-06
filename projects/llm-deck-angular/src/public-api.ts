@@ -3,3 +3,5 @@
  */
 
 export * from './lib/llm-deck-angular';
+export * from './lib/models';
+
