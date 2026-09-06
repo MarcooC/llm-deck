@@ -1,9 +1,26 @@
-main {
-	max-width: 52rem;
-	margin: 0 auto;
-	padding: 3rem 1.5rem;
+:host {
+	display: block;
+	height: 100dvh;
 }
 
-h1 { font-size: 2rem; }
+main {
+	height: 100%;
+}
 
-.event-log { color: #345a45; }
+llm-deck {
+	display: block;
+	height: 100%;
+}
+
+.event-log {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 5;
+	margin: 0;
+	padding: .4rem .7rem;
+	border-radius: .6rem;
+	background: rgba(22, 35, 31, .85);
+	color: #fff;
+	font-size: .78rem;
+}

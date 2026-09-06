@@ -1,8 +1,10 @@
 <main>
-  <h1>llm-deck</h1>
   <llm-deck
-    goal="Explore a decision with its available options and resources"
+    goal="Vorrei creare un ordine di vendita per un cliente"
+    [resources]="resources()"
+    [actions]="actions()"
     (goalSubmitted)="onGoalSubmitted($event)"
+    (actionLaunched)="onActionLaunched($event)"
   />
   @if (lastSubmittedGoal()) {
     <p class="event-log">Demo host received: {{ lastSubmittedGoal() }}</p>
